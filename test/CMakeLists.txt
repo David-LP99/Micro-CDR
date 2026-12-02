@@ -37,6 +37,7 @@ if(GTEST_FOUND)
         endianness/SequenceEndianness.cpp
         fragmentation/BasicFragmentation.cpp
         fragmentation/ArrayFragmentation.cpp
+        fragmentation/EndiannessFragmentation.cpp
         SequenceOverflow.cpp
         Alignment.cpp
         FullBuffer.cpp
