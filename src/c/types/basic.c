@@ -85,16 +85,13 @@
             } \
             else \
             { \
-                uint8_t* target = first_slot; \
+                uint8_t wire[SIZE]; \
                 for (size_t i = 0; i < SIZE; i++) \
                 { \
-                    *target = ((uint8_t*)&value)[SIZE - 1 - i]; \
-                    target++; \
-                    if (i >= first_slot_size) \
-                    { \
-                        target = ub->iterator; \
-                    } \
+                    wire[i] = ((uint8_t*)&value)[SIZE - 1 - i]; \
                 } \
+                memcpy(first_slot, wire, first_slot_size); \
+                memcpy(ub->iterator, wire + first_slot_size, SIZE - first_slot_size); \
             } \
             ub->iterator += SIZE - first_slot_size; \
             ub->offset += SIZE - first_slot_size; \
@@ -205,16 +202,12 @@
             } \
             else \
             { \
-                uint8_t* target = first_slot; \
-                uint8_t* aux_value = (uint8_t*) value; \
+                uint8_t wire[SIZE]; \
+                memcpy(wire, first_slot, first_slot_size); \
+                memcpy(wire + first_slot_size, ub->iterator, SIZE - first_slot_size); \
                 for (size_t i = 0; i < SIZE; i++) \
                 { \
-                    *aux_value = ((uint8_t*)target)[SIZE - 1 - i]; \
-                    aux_value++; \
-                    if (i >= first_slot_size) \
-                    { \
-                        target = ub->iterator; \
-                    } \
+                    ((uint8_t*)value)[i] = wire[SIZE - 1 - i]; \
                 } \
             } \
             ub->iterator += SIZE - first_slot_size; \
