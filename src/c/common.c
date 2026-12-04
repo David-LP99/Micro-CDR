@@ -36,11 +36,15 @@ bool ucdr_check_final_buffer_behavior(
         ucdrBuffer* ub,
         size_t data_size)
 {
-    (void) data_size;
-
     if (!ub->error && ub->iterator >= ub->final)
     {
         ub->error = (NULL != ub->on_full_buffer) ? ub->on_full_buffer(ub, ub->args) : true;
+
+        // The new buffer must hold the data_size bytes that are still to be copied.
+        if (!ub->error && ((ub->iterator > ub->final) || ((size_t)(ub->final - ub->iterator) < data_size)))
+        {
+            ub->error = true;
+        }
     }
 
     return !ub->error;

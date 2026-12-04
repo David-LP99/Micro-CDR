@@ -74,6 +74,8 @@
     else if (ub->final > ub->iterator){ \
         void* first_slot = ub->iterator; \
         size_t first_slot_size = (size_t) (ub->final - ub->iterator); \
+        uint8_t* first_init = ub->init; \
+        uint8_t* first_final = ub->final; \
         ub->iterator += first_slot_size; \
         ub->offset += first_slot_size; \
         if (ucdr_check_final_buffer_behavior(ub, SIZE - first_slot_size)) \
@@ -97,7 +99,8 @@
             ub->offset += SIZE - first_slot_size; \
             ub->last_data_size = SIZE; \
         } \
-        else { \
+        else if ((ub->init == first_init) && (ub->final == first_final) && (ub->iterator == first_final)){ \
+            /* The buffer was not replaced: undo the partial advance. */ \
             ub->iterator -= first_slot_size; \
             ub->offset -= first_slot_size; \
             ub->last_data_size = last_data_size; \
@@ -191,6 +194,8 @@
     else if (ub->final > ub->iterator){ \
         void* first_slot = ub->iterator; \
         size_t first_slot_size = (size_t) (ub->final - ub->iterator); \
+        uint8_t* first_init = ub->init; \
+        uint8_t* first_final = ub->final; \
         ub->iterator += first_slot_size; \
         ub->offset += first_slot_size; \
         if (ucdr_check_final_buffer_behavior(ub, SIZE - first_slot_size)) \
@@ -214,7 +219,8 @@
             ub->offset += SIZE - first_slot_size; \
             ub->last_data_size = SIZE; \
         } \
-        else { \
+        else if ((ub->init == first_init) && (ub->final == first_final) && (ub->iterator == first_final)){ \
+            /* The buffer was not replaced: undo the partial advance. */ \
             ub->iterator -= first_slot_size; \
             ub->offset -= first_slot_size; \
             ub->last_data_size = last_data_size; \
