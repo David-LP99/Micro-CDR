@@ -40,6 +40,7 @@ if(GTEST_FOUND)
         fragmentation/EndiannessFragmentation.cpp
         fragmentation/ShortFragment.cpp
         SequenceOverflow.cpp
+        SequenceHeaderError.cpp
         Alignment.cpp
         FullBuffer.cpp
         FullBufferCallback.cpp
