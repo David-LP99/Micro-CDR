@@ -41,7 +41,7 @@ bool ucdr_deserialize_string(
         char* string,
         size_t string_capacity)
 {
-    uint32_t length;
+    uint32_t length = 0;
     return ucdr_deserialize_sequence_char(ub, string, string_capacity, &length);
 }
 
@@ -51,6 +51,6 @@ bool ucdr_deserialize_endian_string(
         char* string,
         size_t string_capacity)
 {
-    uint32_t length;
+    uint32_t length = 0;
     return ucdr_deserialize_endian_sequence_char(ub, endianness, string, string_capacity, &length);
 }
